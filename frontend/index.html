@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MigraMatrix — Analisis Kompleksitas Algoritma</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/script.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo" aria-hidden="true">▦</span><div><h1>MigraMatrix</h1><p>Population Migration Algorithm Analyzer</p></div></div><span class="tag">TUBES AKA · 2026/2027</span></header>
+<main class="shell">
+<aside class="panel config"><div class="eyebrow">KONFIGURASI</div><h2>Pengujian algoritma</h2><form id="benchmark-form">
+<label for="method">Metode</label><select id="method"><option value="both">Bandingkan keduanya</option><option value="iterative">Standar iteratif</option><option value="strassen">Strassen rekursif</option></select>
+<fieldset><legend>Ukuran input (n × n)</legend><div id="sizes" class="sizes"></div></fieldset>
+<label for="custom">Ukuran tambahan (opsional)</label><input id="custom" type="number" min="2" max="512" placeholder="2–512">
+<label for="repeats">Jumlah pengulangan</label><input id="repeats" type="number" min="1" max="10" value="5" required>
+<label for="cutoff">Cutoff Strassen</label><select id="cutoff"><option value="1">1 — Strassen murni</option><option value="4">4 — Hibrida</option><option value="8">8 — Hibrida</option><option value="16" selected>16 — Hibrida</option><option value="32">32 — Hibrida</option></select><p class="small">Ukuran ≤ cutoff dihitung secara iteratif. Strassen murni dibatasi n ≤ 128 pada website.</p>
+<button type="submit" id="run" class="primary" disabled>Jalankan pengujian →</button><a class="download" href="/api/download-dataset">↓ Unduh Excel asli BPS</a>
+</form></aside>
+<section class="workspace"><div class="intro"><div class="eyebrow">DASHBOARD / ANALISIS MIGRASI</div><h2>Bandingkan efisiensi algoritma</h2><p>Uji perkalian matriks standar dan Strassen dengan data migrasi risen BPS tahun 2022.</p></div>
+<div class="stats"><article class="panel stat"><span>Provinsi</span><strong id="province-count">—</strong><small>Dataset BPS</small></article><article class="panel stat"><span>Migrasi antarprovinsi</span><strong id="total">—</strong><small>Jiwa · domestik</small></article><article class="panel stat"><span>Algoritma</span><strong>02</strong><small>Iteratif &amp; rekursif</small></article></div>
+<div class="notice">Model C = M × P mengestimasi migrasi dua tahap, bukan riwayat individu yang diamati BPS. Input di atas 34 wilayah adalah data sintetis.</div>
+<section class="panel results"><div class="section-head"><div><div class="eyebrow">01 / BENCHMARK</div><h2>Hasil running time</h2></div><span id="status" role="status" aria-live="polite">Memuat dataset…</span></div><progress id="progress" value="0" max="1" hidden></progress><p id="error" class="error" role="alert" hidden></p><p id="summary" class="small">Pilih ukuran input dan jalankan pengujian.</p><div class="table-wrap"><table id="results-table"><thead><tr><th>n</th><th>Sumber</th><th>Padding</th><th>Iteratif (ms)</th><th>Strassen (ms)</th><th>Speedup</th><th>Lebih cepat</th><th>Validasi</th></tr></thead><tbody></tbody></table></div><div class="actions"><button id="csv-summary" disabled>↓ Hasil CSV</button><button id="csv-raw" disabled>↓ Tiap ulangan CSV</button></div></section>
+<section class="panel"><div class="section-head"><div><div class="eyebrow">02 / VISUALISASI</div><h2>Grafik perbandingan</h2></div><label class="check"><input id="log-scale" type="checkbox"> Skala log</label></div><div id="chart" class="chart" aria-label="Grafik running time">Belum ada hasil pengujian.</div><div class="legend"><span><i class="blue"></i>Iteratif</span><span><i class="green"></i>Strassen</span></div></section>
+<section class="panel" id="explore" hidden><div class="eyebrow">03 / EKSPLORASI</div><h2>Eksplorasi matriks</h2><div class="fields"><label>Ukuran<select id="explore-size"></select></label><label>Algoritma<select id="explore-method"></select></label><label>Matriks<select id="matrix-kind"><option value="A">M — Data migrasi</option><option value="B">P — Proporsi</option><option value="C">C — Estimasi dua tahap</option></select></label></div><p id="matrix-note" class="small"></p><div class="table-wrap matrix"><table id="matrix-table"></table></div><div class="actions"><button id="csv-matrix">↓ Unduh matriks lengkap</button></div><div id="migration-detail"><h3>Analisis wilayah perantara</h3><div class="fields"><label>Asal<select id="origin"></select></label><label>Tujuan<select id="destination"></select></label></div><p class="estimate" id="estimate"></p><div class="table-wrap"><table id="detail-table"><thead><tr><th>Perantara</th><th>Migrasi tahap 1</th><th>Proporsi tahap 2</th><th>Kontribusi</th></tr></thead><tbody></tbody></table></div></div></section>
+<details class="panel"><summary>Dataset asli setelah preprocessing</summary><p id="dataset-note" class="small"></p><div class="table-wrap matrix"><table id="dataset-table"></table></div></details>
+<details class="panel"><summary>Kompleksitas dan batasan studi kasus</summary><p>Iteratif: Θ(n³). Strassen: T(n) = 7T(n/2) + Θ(n²) = Θ(n<sup>log₂7</sup>).</p><p>Subset menggunakan n provinsi pertama dan proporsi dinormalisasi ulang. Waktu preprocessing, validasi dan grafik tidak dihitung; padding dihitung. Cutoff tetap tidak mengubah orde asimtotik.</p><p>Sumber: BPS, Arus Migrasi Risen Antar Provinsi 2022; Statistik Migrasi Indonesia Hasil Long Form Sensus Penduduk 2020 (2023), Tabel 5.3.</p></details>
+<footer>Analisis Kompleksitas Algoritma · Data Badan Pusat Statistik</footer></section></main>
+</body></html>
